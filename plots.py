@@ -237,6 +237,25 @@ def fig_memory(rows):
     save(fig, "memory_per_rank.png")
 
 
+def fig_comparison(rows):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
+    for ax, cfg in zip(axes, TITLES):
+        g = group(rows, "strong", cfg)
+        procs = sorted({p for _, p in g})
+        for lab in ["query", "shard/gather", "shard/tree", "shard/reduce"]:
+            ts = [med([r["search"] for r in g[(lab, p)]]) for p in procs if (lab, p) in g]
+            ax.plot(procs, ts, "o-", color=COLORS[lab], label=lab, lw=2)
+        base = baseline(rows, cfg)
+        if base:
+            ax.axhline(base, ls="--", color="#444", lw=1.2, label="cpu_matmul, 8 BLAS threads")
+        b1 = baseline(rows, cfg, threads="1")
+        if b1:
+            ax.axhline(b1, ls=":", color="#444", lw=1.2, label="cpu_matmul, 1 thread")
+        ax.set(title=TITLES[cfg], xlabel="MPI processes (1 BLAS thread each)", ylabel="search time, s", xticks=procs, ylim=(0, None))
+        ax.legend(fontsize=8)
+    save(fig, "comparison.png")
+
+
 def write_summary(rows, summary):
     lines = ["# Benchmark summary", ""]
     m = next((r for r in rows if r["exp"] == "machine"), None)
@@ -272,6 +291,7 @@ def main():
     fig_block(rows)
     fig_weak(rows)
     fig_memory(rows)
+    fig_comparison(rows)
     write_summary(rows, summary)
     print(f"figures in {FIG}, summary in {RESULTS / 'summary.md'}")
 
