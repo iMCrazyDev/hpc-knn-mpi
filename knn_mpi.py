@@ -1,5 +1,7 @@
 import argparse
 import json
+import resource
+import sys
 
 import numpy as np
 from mpi4py import MPI
@@ -115,12 +117,18 @@ def agg_reduce(comm, d, i, m, k):
     return None, 0.0
 
 
+def peak_rss():
+    r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return r if sys.platform == "darwin" else r * 1024
+
+
 def main():
     args = parse_args()
     comm = MPI.COMM_WORLD
     rank, size = comm.Get_rank(), comm.Get_size()
     k = args.k
 
+    rss_base = peak_rss()
     comm.Barrier()
     t0 = MPI.Wtime()
     if args.mode == "query":
@@ -156,6 +164,8 @@ def main():
     loads = comm.gather(t_load, root=0)
     merges = comm.gather(t_merge, root=0)
     mem = comm.gather(database.nbytes + requests.nbytes, root=0)
+    rss = comm.gather(peak_rss(), root=0)
+    rss0 = comm.gather(rss_base, root=0)
 
     if rank == 0:
         if args.out:
@@ -173,6 +183,8 @@ def main():
             "merge_per_rank": merges,
             "load_per_rank": loads,
             "bytes_per_rank": mem,
+            "peak_rss_per_rank": rss,
+            "base_rss_per_rank": rss0,
             "root_agg": t_agg,
         }))
 
