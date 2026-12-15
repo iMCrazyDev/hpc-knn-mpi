@@ -1,0 +1,178 @@
+{'platform': 'macOS-26.4.1-arm64-arm-64bit', 'machine': 'arm64', 'cpu_count': 8, 'numpy': '1.26.4', 'exp': 'machine', 'cfg': '-'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0137, 'compute': 3.6752, 'agg_time': 0.0073, 'search': 3.6825, 'root_agg': 0.0073, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 1, 'block': 512, 'load': 0.0115, 'compute': 3.5208, 'agg_time': 0.0082, 'search': 3.5291, 'root_agg': 0.0082, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0111, 'compute': 3.5493, 'agg_time': 0.0045, 'search': 3.5538, 'root_agg': 0.0045, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 1, 'block': 512, 'load': 0.0174, 'compute': 3.5428, 'agg_time': 0.0055, 'search': 3.5484, 'root_agg': 0.0055, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0073, 'compute': 1.819, 'agg_time': 0.0068, 'search': 1.8258, 'root_agg': 0.0068, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 2, 'block': 512, 'load': 0.0099, 'compute': 1.8898, 'agg_time': 0.0167, 'search': 1.9065, 'root_agg': 0.0167, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0121, 'compute': 1.9178, 'agg_time': 0.0245, 'search': 1.9422, 'root_agg': 0.0244, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 2, 'block': 512, 'load': 0.0094, 'compute': 1.9259, 'agg_time': 0.0195, 'search': 1.9455, 'root_agg': 0.0195, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0298, 'compute': 1.0774, 'agg_time': 0.008, 'search': 1.0854, 'root_agg': 0.008, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 4, 'block': 512, 'load': 0.0156, 'compute': 1.1394, 'agg_time': 0.0334, 'search': 1.1727, 'root_agg': 0.0333, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0123, 'compute': 1.1536, 'agg_time': 0.0337, 'search': 1.1873, 'root_agg': 0.0337, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 4, 'block': 512, 'load': 0.0126, 'compute': 1.1625, 'agg_time': 0.0462, 'search': 1.2087, 'root_agg': 0.0462, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0112, 'compute': 0.8164, 'agg_time': 0.0145, 'search': 0.8309, 'root_agg': 0.0145, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0225, 'compute': 0.9072, 'agg_time': 0.0638, 'search': 0.971, 'root_agg': 0.0638, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0183, 'compute': 0.9248, 'agg_time': 0.0649, 'search': 0.9896, 'root_agg': 0.0648, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0204, 'compute': 0.9287, 'agg_time': 0.0701, 'search': 0.9988, 'root_agg': 0.0701, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0101, 'compute': 3.5927, 'agg_time': 0.0054, 'search': 3.5981, 'root_agg': 0.0054, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 1, 'block': 512, 'load': 0.0098, 'compute': 3.524, 'agg_time': 0.008, 'search': 3.532, 'root_agg': 0.008, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0116, 'compute': 3.4855, 'agg_time': 0.0043, 'search': 3.4899, 'root_agg': 0.0043, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 1, 'block': 512, 'load': 0.0124, 'compute': 3.4655, 'agg_time': 0.0053, 'search': 3.4709, 'root_agg': 0.0053, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0104, 'compute': 1.8557, 'agg_time': 0.0071, 'search': 1.8629, 'root_agg': 0.0071, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 2, 'block': 512, 'load': 0.0116, 'compute': 1.9384, 'agg_time': 0.0173, 'search': 1.9557, 'root_agg': 0.0173, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0147, 'compute': 2.0043, 'agg_time': 0.0172, 'search': 2.0214, 'root_agg': 0.0172, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 2, 'block': 512, 'load': 0.012, 'compute': 1.9698, 'agg_time': 0.0182, 'search': 1.988, 'root_agg': 0.0182, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0099, 'compute': 1.0951, 'agg_time': 0.0093, 'search': 1.1044, 'root_agg': 0.0093, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 4, 'block': 512, 'load': 0.0107, 'compute': 1.1771, 'agg_time': 0.0359, 'search': 1.213, 'root_agg': 0.0359, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0131, 'compute': 1.2155, 'agg_time': 0.0339, 'search': 1.2494, 'root_agg': 0.0339, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 4, 'block': 512, 'load': 0.0129, 'compute': 1.1949, 'agg_time': 0.0473, 'search': 1.2422, 'root_agg': 0.0473, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0159, 'compute': 0.8417, 'agg_time': 0.0247, 'search': 0.8664, 'root_agg': 0.0247, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.017, 'compute': 0.9253, 'agg_time': 0.0793, 'search': 1.0046, 'root_agg': 0.0793, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0186, 'compute': 0.935, 'agg_time': 0.0728, 'search': 1.0078, 'root_agg': 0.0728, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0172, 'compute': 0.9637, 'agg_time': 0.0824, 'search': 1.0461, 'root_agg': 0.0824, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.008, 'compute': 3.6548, 'agg_time': 0.0055, 'search': 3.6603, 'root_agg': 0.0055, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 1, 'block': 512, 'load': 0.0117, 'compute': 3.5468, 'agg_time': 0.0081, 'search': 3.5549, 'root_agg': 0.0081, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0101, 'compute': 3.519, 'agg_time': 0.0045, 'search': 3.5235, 'root_agg': 0.0045, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 1, 'block': 512, 'load': 0.0123, 'compute': 3.5103, 'agg_time': 0.0055, 'search': 3.5158, 'root_agg': 0.0055, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0069, 'compute': 1.89, 'agg_time': 0.0054, 'search': 1.8954, 'root_agg': 0.0054, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 2, 'block': 512, 'load': 0.0108, 'compute': 2.0278, 'agg_time': 0.0173, 'search': 2.0451, 'root_agg': 0.0173, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0119, 'compute': 2.0764, 'agg_time': 0.0168, 'search': 2.0932, 'root_agg': 0.0168, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 2, 'block': 512, 'load': 0.0097, 'compute': 1.948, 'agg_time': 0.0196, 'search': 1.9676, 'root_agg': 0.0196, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0096, 'compute': 1.1937, 'agg_time': 0.0111, 'search': 1.2049, 'root_agg': 0.0111, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 4, 'block': 512, 'load': 0.0142, 'compute': 1.4879, 'agg_time': 0.0437, 'search': 1.5316, 'root_agg': 0.0437, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0138, 'compute': 1.4888, 'agg_time': 0.0422, 'search': 1.531, 'root_agg': 0.0421, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 4, 'block': 512, 'load': 0.0146, 'compute': 1.4718, 'agg_time': 0.0561, 'search': 1.5279, 'root_agg': 0.0561, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0131, 'compute': 1.0578, 'agg_time': 0.0219, 'search': 1.0797, 'root_agg': 0.0219, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0168, 'compute': 1.219, 'agg_time': 0.0925, 'search': 1.3114, 'root_agg': 0.0924, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0251, 'compute': 1.2614, 'agg_time': 0.0907, 'search': 1.3521, 'root_agg': 0.0907, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0174, 'compute': 1.2929, 'agg_time': 0.1024, 'search': 1.3953, 'root_agg': 0.1024, 'exp': 'strong', 'cfg': 'many_queries'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0301, 'compute': 3.6273, 'agg_time': 0.0006, 'search': 3.628, 'root_agg': 0.0006, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 1, 'block': 512, 'load': 0.0062, 'compute': 3.7302, 'agg_time': 0.0009, 'search': 3.7312, 'root_agg': 0.0009, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.008, 'compute': 4.0076, 'agg_time': 0.0006, 'search': 4.0081, 'root_agg': 0.0006, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 1, 'block': 512, 'load': 0.0071, 'compute': 4.0393, 'agg_time': 0.0007, 'search': 4.04, 'root_agg': 0.0007, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0381, 'compute': 3.0562, 'agg_time': 0.0017, 'search': 3.0578, 'root_agg': 0.0017, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 2, 'block': 512, 'load': 0.0088, 'compute': 3.0283, 'agg_time': 0.0038, 'search': 3.0321, 'root_agg': 0.0038, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0073, 'compute': 3.1007, 'agg_time': 0.0039, 'search': 3.1046, 'root_agg': 0.0039, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 2, 'block': 512, 'load': 0.0084, 'compute': 3.0279, 'agg_time': 0.0041, 'search': 3.032, 'root_agg': 0.0041, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0478, 'compute': 3.0901, 'agg_time': 0.0051, 'search': 3.0952, 'root_agg': 0.0051, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 4, 'block': 512, 'load': 0.0099, 'compute': 2.4723, 'agg_time': 0.0104, 'search': 2.4827, 'root_agg': 0.0104, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0085, 'compute': 2.5119, 'agg_time': 0.0101, 'search': 2.522, 'root_agg': 0.0101, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 4, 'block': 512, 'load': 0.0092, 'compute': 2.4713, 'agg_time': 0.0137, 'search': 2.485, 'root_agg': 0.0137, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0744, 'compute': 3.0717, 'agg_time': 0.0169, 'search': 3.0886, 'root_agg': 0.0108, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0109, 'compute': 2.5267, 'agg_time': 0.0303, 'search': 2.5569, 'root_agg': 0.0302, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0128, 'compute': 2.033, 'agg_time': 0.0593, 'search': 2.0923, 'root_agg': 0.0593, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0112, 'compute': 2.0264, 'agg_time': 0.0309, 'search': 2.0573, 'root_agg': 0.0309, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0355, 'compute': 4.2003, 'agg_time': 0.0007, 'search': 4.201, 'root_agg': 0.0007, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 1, 'block': 512, 'load': 0.0076, 'compute': 4.1483, 'agg_time': 0.001, 'search': 4.1493, 'root_agg': 0.001, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0066, 'compute': 4.0788, 'agg_time': 0.0005, 'search': 4.0794, 'root_agg': 0.0005, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 1, 'block': 512, 'load': 0.0059, 'compute': 4.0273, 'agg_time': 0.0007, 'search': 4.028, 'root_agg': 0.0007, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0354, 'compute': 2.8652, 'agg_time': 0.0024, 'search': 2.8676, 'root_agg': 0.0024, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 2, 'block': 512, 'load': 0.0073, 'compute': 2.8289, 'agg_time': 0.0025, 'search': 2.8314, 'root_agg': 0.0025, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0079, 'compute': 2.7659, 'agg_time': 0.0042, 'search': 2.7701, 'root_agg': 0.0042, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 2, 'block': 512, 'load': 0.007, 'compute': 2.7604, 'agg_time': 0.0041, 'search': 2.7645, 'root_agg': 0.0041, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0483, 'compute': 2.3156, 'agg_time': 0.0051, 'search': 2.3207, 'root_agg': 0.0051, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 4, 'block': 512, 'load': 0.0093, 'compute': 2.0309, 'agg_time': 0.0123, 'search': 2.0431, 'root_agg': 0.0123, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0087, 'compute': 2.0152, 'agg_time': 0.0092, 'search': 2.0244, 'root_agg': 0.0092, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 4, 'block': 512, 'load': 0.0067, 'compute': 1.9689, 'agg_time': 0.0092, 'search': 1.9782, 'root_agg': 0.0092, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0635, 'compute': 2.1697, 'agg_time': 0.0066, 'search': 2.1763, 'root_agg': 0.0066, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0121, 'compute': 1.5383, 'agg_time': 0.0151, 'search': 1.5534, 'root_agg': 0.0151, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0098, 'compute': 1.4995, 'agg_time': 0.0204, 'search': 1.5199, 'root_agg': 0.0204, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0083, 'compute': 1.4953, 'agg_time': 0.0178, 'search': 1.5131, 'root_agg': 0.0178, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0324, 'compute': 3.7769, 'agg_time': 0.0006, 'search': 3.7775, 'root_agg': 0.0006, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 1, 'block': 512, 'load': 0.0084, 'compute': 3.8803, 'agg_time': 0.0009, 'search': 3.8812, 'root_agg': 0.0009, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0055, 'compute': 3.7395, 'agg_time': 0.0005, 'search': 3.74, 'root_agg': 0.0005, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 1, 'block': 512, 'load': 0.0054, 'compute': 3.732, 'agg_time': 0.0006, 'search': 3.7325, 'root_agg': 0.0006, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0303, 'compute': 2.4799, 'agg_time': 0.0021, 'search': 2.482, 'root_agg': 0.0021, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 2, 'block': 512, 'load': 0.0071, 'compute': 2.5044, 'agg_time': 0.0038, 'search': 2.5082, 'root_agg': 0.0038, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0093, 'compute': 2.4638, 'agg_time': 0.0036, 'search': 2.4674, 'root_agg': 0.0036, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 2, 'block': 512, 'load': 0.0082, 'compute': 2.4402, 'agg_time': 0.0029, 'search': 2.4431, 'root_agg': 0.0029, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0434, 'compute': 1.8444, 'agg_time': 0.0056, 'search': 1.85, 'root_agg': 0.0056, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 4, 'block': 512, 'load': 0.0085, 'compute': 1.8837, 'agg_time': 0.0076, 'search': 1.8913, 'root_agg': 0.0076, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0104, 'compute': 1.8079, 'agg_time': 0.0084, 'search': 1.8163, 'root_agg': 0.0084, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 4, 'block': 512, 'load': 0.0092, 'compute': 1.8017, 'agg_time': 0.0095, 'search': 1.8112, 'root_agg': 0.0095, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.063, 'compute': 1.9524, 'agg_time': 0.0082, 'search': 1.9606, 'root_agg': 0.0076, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0146, 'compute': 1.3641, 'agg_time': 0.0377, 'search': 1.4019, 'root_agg': 0.0377, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0095, 'compute': 1.4118, 'agg_time': 0.0132, 'search': 1.425, 'root_agg': 0.0132, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0113, 'compute': 1.3658, 'agg_time': 0.0151, 'search': 1.3809, 'root_agg': 0.015, 'exp': 'strong', 'cfg': 'big_db'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0187, 'compute': 3.6615, 'agg_time': 0.0108, 'search': 3.6723, 'root_agg': 0.0108, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0097, 'compute': 5.0457, 'agg_time': 0.0307, 'search': 5.0764, 'root_agg': 0.0307, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0109, 'compute': 4.7501, 'agg_time': 0.0568, 'search': 4.8068, 'root_agg': 0.0568, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0134, 'compute': 4.2554, 'agg_time': 0.0258, 'search': 4.2812, 'root_agg': 0.0258, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0096, 'compute': 3.5802, 'agg_time': 0.0098, 'search': 3.5899, 'root_agg': 0.0098, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0098, 'compute': 4.9024, 'agg_time': 0.0136, 'search': 4.916, 'root_agg': 0.0136, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0101, 'compute': 4.8237, 'agg_time': 0.061, 'search': 4.8847, 'root_agg': 0.061, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0136, 'compute': 4.3145, 'agg_time': 0.027, 'search': 4.3415, 'root_agg': 0.027, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0096, 'compute': 3.6571, 'agg_time': 0.0142, 'search': 3.6712, 'root_agg': 0.0142, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0093, 'compute': 4.735, 'agg_time': 0.0572, 'search': 4.7922, 'root_agg': 0.0572, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0099, 'compute': 4.8123, 'agg_time': 0.0321, 'search': 4.8445, 'root_agg': 0.0321, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.016, 'compute': 4.3722, 'agg_time': 0.0288, 'search': 4.4009, 'root_agg': 0.0288, 'exp': 'oversub', 'cfg': 'many_queries', 'threads': 'all'}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0084, 'compute': 0.543, 'agg_time': 0.0005, 'search': 0.5435, 'root_agg': 0.0005, 'exp': 'weak', 'cfg': 'weak_n12500', 'n': 12500}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0068, 'compute': 0.4402, 'agg_time': 0.0006, 'search': 0.4408, 'root_agg': 0.0006, 'exp': 'weak', 'cfg': 'weak_n12500', 'n': 12500}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0076, 'compute': 0.5843, 'agg_time': 0.0033, 'search': 0.5876, 'root_agg': 0.0033, 'exp': 'weak', 'cfg': 'weak_n25000', 'n': 25000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0146, 'compute': 0.5611, 'agg_time': 0.0015, 'search': 0.5626, 'root_agg': 0.0015, 'exp': 'weak', 'cfg': 'weak_n25000', 'n': 25000}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0091, 'compute': 0.9657, 'agg_time': 0.0086, 'search': 0.9743, 'root_agg': 0.0086, 'exp': 'weak', 'cfg': 'weak_n50000', 'n': 50000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0257, 'compute': 1.0169, 'agg_time': 0.0038, 'search': 1.0207, 'root_agg': 0.0038, 'exp': 'weak', 'cfg': 'weak_n50000', 'n': 50000}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0113, 'compute': 1.4075, 'agg_time': 0.0126, 'search': 1.4201, 'root_agg': 0.0126, 'exp': 'weak', 'cfg': 'weak_n100000', 'n': 100000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0635, 'compute': 2.3304, 'agg_time': 0.0135, 'search': 2.3439, 'root_agg': 0.0134, 'exp': 'weak', 'cfg': 'weak_n100000', 'n': 100000}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0072, 'compute': 0.5117, 'agg_time': 0.0005, 'search': 0.5123, 'root_agg': 0.0005, 'exp': 'weak', 'cfg': 'weak_n12500', 'n': 12500}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0096, 'compute': 0.4557, 'agg_time': 0.0006, 'search': 0.4563, 'root_agg': 0.0006, 'exp': 'weak', 'cfg': 'weak_n12500', 'n': 12500}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.0074, 'compute': 0.546, 'agg_time': 0.0033, 'search': 0.5494, 'root_agg': 0.0033, 'exp': 'weak', 'cfg': 'weak_n25000', 'n': 25000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0124, 'compute': 0.5619, 'agg_time': 0.0021, 'search': 0.564, 'root_agg': 0.0021, 'exp': 'weak', 'cfg': 'weak_n25000', 'n': 25000}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0086, 'compute': 0.8663, 'agg_time': 0.0075, 'search': 0.8738, 'root_agg': 0.0075, 'exp': 'weak', 'cfg': 'weak_n50000', 'n': 50000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0258, 'compute': 0.9378, 'agg_time': 0.0031, 'search': 0.9409, 'root_agg': 0.0031, 'exp': 'weak', 'cfg': 'weak_n50000', 'n': 50000}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0126, 'compute': 1.3506, 'agg_time': 0.0177, 'search': 1.3683, 'root_agg': 0.0177, 'exp': 'weak', 'cfg': 'weak_n100000', 'n': 100000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.085, 'compute': 2.0817, 'agg_time': 0.0074, 'search': 2.0891, 'root_agg': 0.0074, 'exp': 'weak', 'cfg': 'weak_n100000', 'n': 100000}
+{'mode': 'shard', 'agg': 'tree', 'p': 1, 'block': 512, 'load': 0.0097, 'compute': 0.5046, 'agg_time': 0.0005, 'search': 0.5051, 'root_agg': 0.0005, 'exp': 'weak', 'cfg': 'weak_n12500', 'n': 12500}
+{'mode': 'query', 'agg': 'gatherv', 'p': 1, 'block': 512, 'load': 0.0084, 'compute': 0.4525, 'agg_time': 0.0006, 'search': 0.4531, 'root_agg': 0.0006, 'exp': 'weak', 'cfg': 'weak_n12500', 'n': 12500}
+{'mode': 'shard', 'agg': 'tree', 'p': 2, 'block': 512, 'load': 0.006, 'compute': 0.5489, 'agg_time': 0.0035, 'search': 0.5524, 'root_agg': 0.0035, 'exp': 'weak', 'cfg': 'weak_n25000', 'n': 25000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 2, 'block': 512, 'load': 0.0135, 'compute': 0.5773, 'agg_time': 0.0017, 'search': 0.5791, 'root_agg': 0.0017, 'exp': 'weak', 'cfg': 'weak_n25000', 'n': 25000}
+{'mode': 'shard', 'agg': 'tree', 'p': 4, 'block': 512, 'load': 0.0067, 'compute': 0.8831, 'agg_time': 0.0074, 'search': 0.8904, 'root_agg': 0.0074, 'exp': 'weak', 'cfg': 'weak_n50000', 'n': 50000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 4, 'block': 512, 'load': 0.0258, 'compute': 0.955, 'agg_time': 0.0035, 'search': 0.9584, 'root_agg': 0.0035, 'exp': 'weak', 'cfg': 'weak_n50000', 'n': 50000}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0083, 'compute': 1.3463, 'agg_time': 0.013, 'search': 1.3593, 'root_agg': 0.013, 'exp': 'weak', 'cfg': 'weak_n100000', 'n': 100000}
+{'mode': 'query', 'agg': 'gatherv', 'p': 8, 'block': 512, 'load': 0.0607, 'compute': 1.9796, 'agg_time': 0.0058, 'search': 1.9854, 'root_agg': 0.0058, 'exp': 'weak', 'cfg': 'weak_n100000', 'n': 100000}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0258, 'compute': 1.5458, 'agg_time': 0.1277, 'search': 1.6735, 'root_agg': 0.1277, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.027, 'compute': 1.4249, 'agg_time': 0.1036, 'search': 1.5285, 'root_agg': 0.1036, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.025, 'compute': 1.4338, 'agg_time': 0.1046, 'search': 1.5384, 'root_agg': 0.1046, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0216, 'compute': 1.4645, 'agg_time': 0.3461, 'search': 1.8105, 'root_agg': 0.346, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0244, 'compute': 1.4446, 'agg_time': 0.2885, 'search': 1.7331, 'root_agg': 0.2885, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0163, 'compute': 1.4492, 'agg_time': 0.325, 'search': 1.7742, 'root_agg': 0.325, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0265, 'compute': 1.5345, 'agg_time': 1.4463, 'search': 2.9808, 'root_agg': 1.4463, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0346, 'compute': 1.465, 'agg_time': 1.3485, 'search': 2.8135, 'root_agg': 1.3485, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0236, 'compute': 1.5459, 'agg_time': 1.4031, 'search': 2.949, 'root_agg': 1.4031, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0279, 'compute': 1.3869, 'agg_time': 0.099, 'search': 1.4859, 'root_agg': 0.099, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0263, 'compute': 1.3843, 'agg_time': 0.0942, 'search': 1.4785, 'root_agg': 0.0942, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0226, 'compute': 1.4605, 'agg_time': 0.1083, 'search': 1.5688, 'root_agg': 0.1083, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0207, 'compute': 1.4102, 'agg_time': 0.348, 'search': 1.7582, 'root_agg': 0.348, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0237, 'compute': 1.3657, 'agg_time': 0.3029, 'search': 1.6686, 'root_agg': 0.3029, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0194, 'compute': 1.4355, 'agg_time': 0.3136, 'search': 1.7491, 'root_agg': 0.3136, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0244, 'compute': 1.522, 'agg_time': 1.4092, 'search': 2.9313, 'root_agg': 1.4092, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0193, 'compute': 1.471, 'agg_time': 1.2761, 'search': 2.7471, 'root_agg': 1.2761, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.025, 'compute': 1.4719, 'agg_time': 1.3853, 'search': 2.8571, 'root_agg': 1.3852, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0184, 'compute': 1.3021, 'agg_time': 0.0942, 'search': 1.3963, 'root_agg': 0.0942, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0197, 'compute': 1.3369, 'agg_time': 0.0987, 'search': 1.4356, 'root_agg': 0.0987, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0232, 'compute': 1.3334, 'agg_time': 0.1086, 'search': 1.442, 'root_agg': 0.1086, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 15}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0204, 'compute': 1.3751, 'agg_time': 0.3252, 'search': 1.7003, 'root_agg': 0.3252, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0195, 'compute': 1.3663, 'agg_time': 0.3352, 'search': 1.7015, 'root_agg': 0.3352, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0245, 'compute': 1.352, 'agg_time': 0.3142, 'search': 1.6661, 'root_agg': 0.3141, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 50}
+{'mode': 'shard', 'agg': 'gather', 'p': 8, 'block': 512, 'load': 0.0243, 'compute': 1.453, 'agg_time': 1.3481, 'search': 2.8011, 'root_agg': 1.3481, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'tree', 'p': 8, 'block': 512, 'load': 0.0191, 'compute': 1.4629, 'agg_time': 1.1982, 'search': 2.6611, 'root_agg': 1.1982, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'mode': 'shard', 'agg': 'reduce', 'p': 8, 'block': 512, 'load': 0.0245, 'compute': 1.4023, 'agg_time': 1.4683, 'search': 2.8706, 'root_agg': 1.4683, 'exp': 'kagg', 'cfg': 'many_queries', 'k': 200}
+{'impl': 'blocked', 'block': 0, 'load': 0.0085, 'search': 3.8128, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 0, 'load': 0.0061, 'search': 3.6136, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 0, 'load': 0.0059, 'search': 3.7385, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 64, 'load': 0.0059, 'search': 3.7021, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 64, 'load': 0.0061, 'search': 3.7244, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 64, 'load': 0.006, 'search': 3.8064, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 256, 'load': 0.0065, 'search': 3.6425, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 256, 'load': 0.006, 'search': 3.5963, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 256, 'load': 0.0059, 'search': 3.596, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 1024, 'load': 0.0062, 'search': 3.5622, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 1024, 'load': 0.0061, 'search': 3.6474, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 1024, 'load': 0.006, 'search': 3.4462, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 4096, 'load': 0.006, 'search': 3.6992, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 4096, 'load': 0.0061, 'search': 3.6975, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 4096, 'load': 0.006, 'search': 3.5869, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 16384, 'load': 0.0058, 'search': 3.6911, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 16384, 'load': 0.0059, 'search': 3.5785, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}
+{'impl': 'blocked', 'block': 16384, 'load': 0.006, 'search': 3.5866, 'exp': 'block', 'cfg': 'many_queries', 'threads': '1'}

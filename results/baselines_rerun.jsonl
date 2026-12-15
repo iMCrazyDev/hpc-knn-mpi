@@ -1,0 +1,19 @@
+{"platform": "macOS-26.4.1-arm64-arm-64bit", "machine": "arm64", "cpu_count": 8, "numpy": "1.26.4", "exp": "machine", "cfg": "-"}
+{"impl": "team", "block": 512, "load": 0.00860804200000001, "search": 2.4292279160000003, "exp": "baseline", "cfg": "many_queries", "threads": "all"}
+{"impl": "team", "block": 512, "load": 0.006362041999999998, "search": 3.644463667, "exp": "baseline", "cfg": "many_queries", "threads": "1"}
+{"impl": "blocked", "block": 512, "load": 0.006093708000000003, "search": 3.479362209, "exp": "baseline", "cfg": "many_queries", "threads": "1"}
+{"impl": "team", "block": 512, "load": 0.006929499999999991, "search": 2.280186542, "exp": "baseline", "cfg": "many_queries", "threads": "all"}
+{"impl": "team", "block": 512, "load": 0.006191124999999992, "search": 3.635562458, "exp": "baseline", "cfg": "many_queries", "threads": "1"}
+{"impl": "blocked", "block": 512, "load": 0.005885541000000001, "search": 3.4725391660000002, "exp": "baseline", "cfg": "many_queries", "threads": "1"}
+{"impl": "team", "block": 512, "load": 0.0063108750000000075, "search": 2.3132425839999997, "exp": "baseline", "cfg": "many_queries", "threads": "all"}
+{"impl": "team", "block": 512, "load": 0.006114333, "search": 3.643071625, "exp": "baseline", "cfg": "many_queries", "threads": "1"}
+{"impl": "blocked", "block": 512, "load": 0.006358500000000003, "search": 3.479733791, "exp": "baseline", "cfg": "many_queries", "threads": "1"}
+{"impl": "team", "block": 512, "load": 0.10006141600000001, "search": 2.195664917, "exp": "baseline", "cfg": "big_db", "threads": "all"}
+{"impl": "team", "block": 512, "load": 0.020115416999999997, "search": 3.559019458, "exp": "baseline", "cfg": "big_db", "threads": "1"}
+{"impl": "blocked", "block": 512, "load": 0.02032362499999999, "search": 3.510200541, "exp": "baseline", "cfg": "big_db", "threads": "1"}
+{"impl": "team", "block": 512, "load": 0.021236292000000004, "search": 2.1988244580000003, "exp": "baseline", "cfg": "big_db", "threads": "all"}
+{"impl": "team", "block": 512, "load": 0.020085416999999994, "search": 3.5759835000000004, "exp": "baseline", "cfg": "big_db", "threads": "1"}
+{"impl": "blocked", "block": 512, "load": 0.020617541999999996, "search": 3.579413625, "exp": "baseline", "cfg": "big_db", "threads": "1"}
+{"impl": "team", "block": 512, "load": 0.022046416, "search": 2.2066244999999998, "exp": "baseline", "cfg": "big_db", "threads": "all"}
+{"impl": "team", "block": 512, "load": 0.020389708000000006, "search": 3.5803557500000003, "exp": "baseline", "cfg": "big_db", "threads": "1"}
+{"impl": "blocked", "block": 512, "load": 0.020100333999999997, "search": 3.522588833, "exp": "baseline", "cfg": "big_db", "threads": "1"}
