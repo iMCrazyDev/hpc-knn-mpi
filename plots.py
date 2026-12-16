@@ -237,6 +237,28 @@ def fig_memory(rows):
     save(fig, "memory_per_rank.png")
 
 
+def fig_memory_peak(rows):
+    peak, inp, total = defaultdict(list), defaultdict(list), defaultdict(list)
+    for r in rows:
+        if r["exp"] == "memory" and r["cfg"] == "big_db":
+            peak[(label(r), r["p"])].append(max(r["peak_rss_per_rank"]) / 1e6)
+            inp[(label(r), r["p"])].append(max(r["bytes_per_rank"]) / 1e6)
+            total[(label(r), r["p"])].append(sum(r["peak_rss_per_rank"]) / 1e9)
+    if not peak:
+        return
+    procs = sorted({p for _, p in peak})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4))
+    for lab in ["query", "shard/tree"]:
+        a.plot(procs, [med(peak[(lab, p)]) for p in procs], "o-", color=COLORS[lab], label=f"{lab}: peak RSS")
+        a.plot(procs, [med(inp[(lab, p)]) for p in procs], "o--", color=COLORS[lab], alpha=0.6, label=f"{lab}: input data")
+        b.plot(procs, [med(total[(lab, p)]) for p in procs], "o-", color=COLORS[lab], label=lab)
+    a.set(title="Memory per process (big_db)", xlabel="MPI processes", ylabel="MB", xticks=procs)
+    b.set(title="Peak RSS, all processes together", xlabel="MPI processes", ylabel="GB", xticks=procs)
+    a.legend(fontsize=8)
+    b.legend(fontsize=8)
+    save(fig, "memory_peak.png")
+
+
 def fig_comparison(rows):
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
     for ax, cfg in zip(axes, TITLES):
@@ -291,6 +313,7 @@ def main():
     fig_block(rows)
     fig_weak(rows)
     fig_memory(rows)
+    fig_memory_peak(rows)
     fig_comparison(rows)
     write_summary(rows, summary)
     print(f"figures in {FIG}, summary in {RESULTS / 'summary.md'}")

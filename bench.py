@@ -158,6 +158,15 @@ def exp_kagg(log, repeat):
                 log("kagg", name, rec, k=k)
 
 
+def exp_memory(log, repeat):
+    for name, c in CONFIGS.items():
+        db, q = dataset(name, c["n"], c["m"], c["dim"])
+        for r in range(repeat):
+            for p in PROCS:
+                for mode in ["query", "shard"]:
+                    log("memory", name, mpi(db, q, c["k"], p, mode, "tree"))
+
+
 EXPERIMENTS = {
     "baselines": exp_baselines,
     "strong": exp_strong,
@@ -165,6 +174,7 @@ EXPERIMENTS = {
     "block": exp_block,
     "weak": exp_weak,
     "kagg": exp_kagg,
+    "memory": exp_memory,
 }
 
 

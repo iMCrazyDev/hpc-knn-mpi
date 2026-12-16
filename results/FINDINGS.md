@@ -18,6 +18,7 @@ Two workloads:
 - **Many queries, small database → split the queries.** No merging is needed, and the small database stays in cache.
 - **Big database → shard it.** With the query split, every process streams the whole 205 MB database from shared RAM, so 8 processes generate 8× the memory traffic and stall at 1.8×. With sharding, each process reads only 1/8 of the database, which is 1.43× faster at p = 8.
 - Memory: the query split keeps a full copy of the database in every process (8 × 205 MB). Sharding keeps 26 MB per process (`figures/memory_per_rank.png`). A database larger than one node's RAM can only be searched by sharding.
+- Peak memory (`figures/memory_peak.png`, `bench.py memory`, peak RSS of each process): the input data is only part of it. Most of the peak is the distance block (512 × n_local float64) and its temporaries. For big_db at p = 8: query split 463 MB per process (3.4 GB for all 8), sharding 237 MB per process (1.8 GB). At p = 1 the peak is 1.43 GB for 209 MB of input. About 43 MB of every process is the Python interpreter with NumPy and MPI.
 
 ## 2. The cost of top-k aggregation is m·k, not n
 
