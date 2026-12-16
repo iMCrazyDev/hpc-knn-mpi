@@ -21,6 +21,7 @@ def parse_args():
     return p.parse_args()
 
 
+# Query split: every process loads the full database and its own slice of requests.
 def load_query_mode(args, comm):
     rank, size = comm.Get_rank(), comm.Get_size()
     database = np.load(args.database)
@@ -30,6 +31,8 @@ def load_query_mode(args, comm):
     return database, requests, 0, start, req_all.shape[0]
 
 
+# Database sharding: every process reads only its slice of the database
+# (memory-mapped, so other rows are never read) and all requests.
 def load_shard_mode(args, comm):
     rank, size = comm.Get_rank(), comm.Get_size()
     db_all = np.load(args.database, mmap_mode="r")
@@ -39,6 +42,7 @@ def load_shard_mode(args, comm):
     return database, requests, start, 0, requests.shape[0]
 
 
+# Query split needs no merging: the root just collects the rows with Gatherv.
 def agg_query(comm, d, i, m, k):
     rank, size = comm.Get_rank(), comm.Get_size()
     counts = np.array([split_range(m, size, r)[1] * k * 2 for r in range(size)])
@@ -52,6 +56,7 @@ def agg_query(comm, d, i, m, k):
     return None, merge_time
 
 
+# Gather: the root receives all p local lists and picks the best k out of p*k.
 def agg_gather(comm, d, i, m, k):
     rank, size = comm.Get_rank(), comm.Get_size()
     send = pack(d, i)
@@ -67,6 +72,9 @@ def agg_gather(comm, d, i, m, k):
     return res, MPI.Wtime() - t0
 
 
+# Tree: pairwise merging in log2(p) rounds.
+# In each round a rank divisible by 2*step receives from rank+step and merges,
+# the sender drops out. After the last round rank 0 holds the global top-k.
 def agg_tree(comm, d, i, m, k):
     rank, size = comm.Get_rank(), comm.Get_size()
     merge_time = 0.0
@@ -91,6 +99,8 @@ def agg_tree(comm, d, i, m, k):
 _K = 0
 
 
+# Merge callback for comm.Reduce: MPI passes two buffers of records
+# and expects the result to be written into inoutbuf.
 def _merge_records(inbuf, inoutbuf, datatype):
     a = np.frombuffer(inbuf, dtype=np.float64).reshape(-1, _K, 2)
     b = np.frombuffer(inoutbuf, dtype=np.float64).reshape(-1, _K, 2)
@@ -105,6 +115,8 @@ def agg_reduce(comm, d, i, m, k):
     global _K
     _K = k
     rank = comm.Get_rank()
+    # One record = k distances + k indices of one request, so MPI never
+    # splits a request's list when it cuts a large reduction into pieces.
     record = MPI.DOUBLE.Create_contiguous(2 * k).Commit()
     op = MPI.Op.Create(_merge_records, commute=True)
     send = pack(d, i)
@@ -117,6 +129,7 @@ def agg_reduce(comm, d, i, m, k):
     return None, 0.0
 
 
+# Peak resident memory of this process in bytes (macOS reports bytes, Linux kilobytes).
 def peak_rss():
     r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return r if sys.platform == "darwin" else r * 1024
@@ -128,6 +141,7 @@ def main():
     rank, size = comm.Get_rank(), comm.Get_size()
     k = args.k
 
+    # Every phase is timed between barriers, so it lasts as long as the slowest rank.
     rss_base = peak_rss()
     comm.Barrier()
     t0 = MPI.Wtime()
@@ -140,6 +154,7 @@ def main():
     comm.Barrier()
     t1 = MPI.Wtime()
     d, i = local_topk(database, requests, k, args.block)
+    # local index -> global index in the full database
     i += db_offset
     t_compute = MPI.Wtime() - t1
     comm.Barrier()
