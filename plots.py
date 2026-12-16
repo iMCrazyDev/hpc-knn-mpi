@@ -257,6 +257,13 @@ def fig_memory_peak(rows):
     a.legend(fontsize=8)
     b.legend(fontsize=8)
     save(fig, "memory_peak.png")
+    fig, ax = plt.subplots(figsize=(6, 4))
+    for lab in ["query", "shard/tree"]:
+        ax.plot(procs, [med(peak[(lab, p)]) for p in procs], "o-", color=COLORS[lab], label=f"{lab}: peak RSS")
+        ax.plot(procs, [med(inp[(lab, p)]) for p in procs], "o--", color=COLORS[lab], alpha=0.6, label=f"{lab}: input data")
+    ax.set(title="Memory per process (big_db)", xlabel="MPI processes", ylabel="MB", xticks=procs)
+    ax.legend(fontsize=8)
+    save(fig, "memory_peak_per_rank.png")
 
 
 def fig_comparison(rows):
