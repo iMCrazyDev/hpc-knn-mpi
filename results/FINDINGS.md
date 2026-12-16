@@ -2,7 +2,7 @@
 
 Machine: MacBook Air M3 (4 performance + 4 efficiency cores, 16 GB), numpy 1.26 + OpenBLAS, Open MPI 5.0.7.
 Exact search, squared L2, k = 15, float64, d = 256. Medians of 3 interleaved repetitions. Timing is done inside MPI and excludes start-up and file loading.
-All MPI variants return exactly the same indices as the team `cpu_matmul` (checked on every benchmark run and in `test_correctness.py`).
+All MPI variants return exactly the same indices as our `cpu_matmul` (checked on every benchmark run and in `test_correctness.py`).
 
 Two workloads:
 - many_queries: n = 10 000 vectors, m = 20 000 queries
@@ -36,7 +36,7 @@ Two workloads:
 - The tree is the best of the three, but only by ~10%. On one node, a "message" is a memory copy, so the cost is the merge itself (`argpartition` over p·k candidates). The tree spreads the merges over ⌈log₂ p⌉ levels instead of doing them all at the root. On a real cluster, the root's network link would also become a bottleneck, and the gap would grow.
 - `Reduce` with a user-defined operation is short to write, but MPI calls our Python callback for each pairwise merge, so it is no faster than the tree.
 
-## 3. BLAS threads sabotaged the first MPI measurements
+## 3. BLAS threads broke the first MPI measurements
 
 `figures/oversubscription.png`: query split on many_queries.
 

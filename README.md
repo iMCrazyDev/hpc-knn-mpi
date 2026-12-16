@@ -1,40 +1,46 @@
-# Parallel exact k-NN retrieval with MPI
+# Parallel exact k-NN search with MPI
 
-Exact top-k nearest-neighbour search (squared L2) over a vector database, the retrieval step of RAG, parallelised with MPI (`mpi4py`).
+HPPL final project: parallelizing the retrieval step of RAG with MPI.
+
+Team: Arsen Andrian, Majd Ibrahim, Andrey Islentyev.
+
+We search for the k nearest vectors (squared L2, exact) for every query and compare three ways to parallelize it with `mpi4py`: splitting the queries, sharding the database, and different ways to merge the per-shard top-k lists.
+
+Results and plots: `results/FINDINGS.md` and `results/figures/`.
 
 ## Files
 
 | file | what |
 |---|---|
-| `knn_core.py` | local top-k search (matmul identity, processed in query blocks), top-k merge, helpers |
-| `knn_mpi.py` | MPI search: `--mode query` (split queries, every rank holds the full database) or `--mode shard` (split database, every rank gets all queries) with `--agg gather / tree / reduce` |
-| `single.py` | single-process baselines: the team `cpu_matmul` and the blocked version |
-| `test_correctness.py` | checks every MPI variant for p = 1, 2, 3, 4, 8 against `cpu_matmul` |
-| `bench.py` | all experiments, raw results appended to `results/raw.jsonl` |
+| `knn_core.py` | local top-k search, top-k merge, small helpers |
+| `knn_mpi.py` | the MPI program: `--mode query` or `--mode shard`, `--agg gather / tree / reduce` |
+| `single.py` | single-process baselines: our `cpu_matmul` and a blocked version |
+| `test_correctness.py` | runs every MPI variant for p = 1, 2, 3, 4, 8 and compares with `cpu_matmul` |
+| `bench.py` | the experiments, raw results go to `results/raw.jsonl` |
 | `plots.py` | figures to `results/figures/`, tables to `results/summary.md` |
 
-## Methods
+## How it works
 
-**Query parallelisation.** Queries are split evenly across ranks (`N // p`, plus one for the first `N % p`). Each rank loads the whole database, computes the top-k for its queries, and the root collects the rows with `Gatherv`. No top-k merging is needed, but every rank keeps a full copy of the database.
+Distances are computed with ‖q−x‖² = ‖q‖² + ‖x‖² − 2q·x, so most of the work is one matrix product. Queries are processed in blocks (512 by default) to keep the distance matrix small, then `argpartition` picks the top k.
 
-**Database sharding.** Each rank reads only its slice of the database (memory-mapped `.npy`, so only those rows are read from disk) and searches all queries. A local index `j` becomes the global index `offset + j`. Each rank ends up with a local top-k per query, and these lists must then be merged across ranks:
+**Query split.** Every process loads the full database and handles its share of the queries (`N // p`, the first `N % p` get one more). The root collects the answers with `Gatherv`. Simple, but every process keeps a full copy of the database.
 
-- `gather`: the root receives all p local lists (`Gather`) and selects the k best of the p·k candidates in one `argpartition`. The root receives (p−1)·m·k pairs and does all the merging.
-- `tree`: binary-tree reduction with `Send`/`Recv`. At step s, rank r with `r % 2s == s` sends its current top-k to rank `r − s`, which merges the two lists. There are ⌈log₂ p⌉ steps, and the merges at the same step run in parallel.
-- `reduce`: `comm.Reduce` with a user-defined operation `MPI.Op.Create(merge)`. The send buffer is described by a derived datatype `MPI.DOUBLE.Create_contiguous(2k)` (one record = k distances + k indices of one query), so that MPI never splits a query's list when it pipelines a large reduction. MPI chooses the reduction algorithm itself.
+**Database sharding.** Every process reads only its slice of the database (the `.npy` is memory-mapped) and runs all queries against it. Local index `j` becomes `offset + j`. Now each process has its own top-k for every query, and these lists have to be merged:
 
-The local search computes ‖q−x‖² = ‖q‖² + ‖x‖² − 2q·x in blocks of `--block` queries (default 512), so the distance matrix never exceeds `block × n_local` and stays small.
+- `gather`: everyone sends their lists to the root, the root picks the best k out of p·k.
+- `tree`: pairwise merging with `Send`/`Recv` in ⌈log₂ p⌉ rounds, merges in the same round run in parallel.
+- `reduce`: `comm.Reduce` with our own `MPI.Op`. One record (k distances + k indices of one query) is a derived datatype `MPI.DOUBLE.Create_contiguous(2k)`, so MPI can't cut a record in half when it splits a large reduction into pieces.
 
 ## Running
 
 ```bash
 pip install numpy mpi4py matplotlib
 python test_correctness.py
-python bench.py                      # all experiments, ~15-20 min
-python bench.py strong --repeat 3    # one experiment
+python bench.py                      # everything, ~15-20 min
+python bench.py strong --repeat 3    # a single experiment
 python plots.py
 ```
 
-MPI runs use `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1`. Without these, every MPI process starts its own BLAS thread pool, and the cores are oversubscribed (see `oversub`).
+Set `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1` for MPI runs (`bench.py` does it). Otherwise every process starts its own BLAS thread pool, and 8 processes end up slower than one.
 
-Timing is done inside the MPI program: `Barrier` → `MPI.Wtime()` → phase → `Barrier`. It excludes process start-up and file loading (load time is reported separately), and a phase lasts as long as its slowest rank.
+Times are measured inside the program: `Barrier`, `MPI.Wtime()`, the phase, `Barrier`. Process start-up and file loading are not included (loading is reported separately).
